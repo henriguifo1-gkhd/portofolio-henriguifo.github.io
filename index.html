@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>GUIFO KOUAM Henri David — Portfolio</title>
+<meta name="claude:search" content="Portfolio d’un étudiant ingénieur en développement logiciel : une première page de présentation, puis les projets, les compétences et le contact en défilant. Fond bleu nuit avec un tunnel 3D circulaire, façon galerie « Zoetrope ». Aussi appelé portfolio immersif ou site vitrine de développeur.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#030a1f;--fg:#eaf2ff;--mut:#9fb4da;--acc:#3d7bff;--cy:#5ad1ff;--card:rgba(8,20,54,.78);--line:rgba(120,160,255,.28);--serif:"Playfair Display",Georgia,serif;--sans:"Inter",system-ui,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0}
+.shade{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 50% 40%,rgba(3,10,31,.35),rgba(3,10,31,.82) 75%)}
+nav{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:calc(12px + env(safe-area-inset-top,0px)) 20px 12px;background:linear-gradient(rgba(3,10,31,.9),rgba(3,10,31,0));font-size:14px}
+nav b{font-family:var(--serif);font-size:20px}
+nav div a{color:var(--mut);text-decoration:none;margin-left:16px}
+nav div a:hover{color:var(--fg)}
+main{position:relative;z-index:2}
+section{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:90px 22px 60px;max-width:1080px;margin:0 auto}
+#top{min-height:100vh}
+.tag{color:var(--cy);letter-spacing:.18em;text-transform:uppercase;font-size:12px;font-weight:600;margin:0 0 14px}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(38px,8vw,78px);line-height:1.04;margin:0 0 14px}
+h1 em{color:var(--cy);font-style:italic}
+h2{font-family:var(--serif);font-weight:600;font-size:clamp(32px,6vw,52px);margin:0 0 24px;line-height:1.1}
+.lead{font-size:clamp(17px,2.4vw,21px);color:#d4e2ff;max-width:640px;margin:0 0 28px}
+.btn{display:inline-block;padding:12px 22px;border-radius:99px;background:var(--acc);color:#fff;text-decoration:none;font-weight:600;font-size:15px;margin:0 10px 10px 0;box-shadow:0 8px 30px rgba(61,123,255,.4)}
+.btn.g{background:transparent;border:1px solid var(--line);box-shadow:none;color:var(--fg)}
+.hero{display:flex;gap:40px;align-items:center;flex-wrap:wrap}
+.hero>div:first-child{flex:1 1 380px}
+.avatar{width:190px;height:190px;border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-size:82px;background:radial-gradient(circle at 30% 25%,#7fb0ff,#1d46c4 60%,#0a1c5c);box-shadow:0 0 0 6px rgba(90,209,255,.18),0 0 80px rgba(61,123,255,.55)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.panel p{margin:0 0 12px;color:#d4e2ff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-4px);border-color:var(--cy)}
+.card .n{color:var(--cy);font-size:13px;font-weight:600;letter-spacing:.1em}
+.card h3{font-family:var(--serif);font-size:24px;margin:6px 0 8px;line-height:1.2}
+.card p{margin:0 0 14px;color:#cddcfa;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{font-size:13px;padding:5px 12px;border-radius:99px;background:rgba(61,123,255,.18);border:1px solid var(--line);color:#cfe0ff}
+.sk{display:flex;flex-wrap:wrap;gap:12px}
+.sk span{padding:12px 20px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-weight:500}
+footer{position:relative;z-index:2;text-align:center;color:var(--mut);font-size:13px;padding:30px 20px calc(30px + env(safe-area-inset-bottom,0px))}
+#bar{position:fixed;left:0;top:0;height:2px;background:linear-gradient(90deg,var(--acc),var(--cy));z-index:6;width:0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:44px}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.stats b{display:block;font-family:var(--serif);font-size:34px;color:var(--cy);line-height:1.1}
+.stats span{font-size:13px;color:var(--mut)}
+.tl{border-left:2px solid var(--line);margin-left:8px;padding-left:24px}
+.tl div{position:relative;margin-bottom:26px}
+.tl div::before{content:"";position:absolute;left:-31px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--cy);box-shadow:0 0 14px var(--cy)}
+.tl h3{font-family:var(--serif);font-size:22px;margin:0 0 4px}
+.tl small{color:var(--cy);font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:12px}
+.tl p{margin:4px 0 0;color:#cddcfa}
+.sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.sg h3{font-family:var(--serif);font-size:22px;margin:0 0 12px}
+@media(max-width:560px){nav div a:nth-child(1),nav div a:nth-child(3),nav div a:nth-child(4){display:none}.avatar{width:130px;height:130px;font-size:50px}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<nav><b>G. K. Henri David</b><div><a href="#top">Accueil</a><a href="#projets">Projets</a><a href="#excel">Excel</a><a href="#competences">Compétences</a><a href="#contact">Contact</a></div></nav>
+<div class="shade"></div>
+<main>
+<section id="top">
+ <div class="hero">
+  <div>
+   <p class="tag">Développement logiciel · Portfolio 2026</p>
+   <h1>GUIFO KOUAM <em>Henri David</em></h1>
+   <p class="lead">Étudiant en 3<sup>e</sup> année d’Ingénieur des Travaux Informatiques à l’Institut Africain d’Informatique (IAI), titulaire d’un DUT en programmation. Je conçois des applications utiles, de l’idée jusqu’au déploiement.</p>
+   <a class="btn" href="#projets">Voir mes projets</a><a class="btn g" href="#contact">Me contacter</a>
+  </div>
+  <div class="avatar">HD</div>
+ </div>
+ <div class="stats">
+  <div><b>3<sup>e</sup></b><span>année d’Ingénieur des Travaux Informatiques</span></div>
+  <div><b>DUT</b><span>en programmation</span></div>
+  <div><b>5</b><span>réalisations majeures</span></div>
+  <div><b>7</b><span>projets Excel</span></div>
+ </div>
+</section>
+<section id="apropos">
+ <p class="tag">À propos</p><h2>Qui suis-je ?</h2>
+ <div class="panel">
+  <p>Je suis étudiant à l’Institut Africain d’Informatique (IAI), en filière Ingénieur des Travaux Informatiques. Je suis actuellement en 3<sup>e</sup> année et titulaire d’un DUT en programmation.</p>
+  <p>J’ai réalisé plusieurs projets Docker avec OpenTofu et Terraform, des applications de gestion (gestion commerciale, gestion des stages pour IT CORP) et des projets sous Excel.</p>
+  <p>Je cherche des stages et des collaborations où je peux continuer à construire et à apprendre.</p>
+ </div>
+</section>
+<section id="parcours">
+ <p class="tag">Formation</p><h2>Parcours</h2>
+ <div class="tl">
+  <div><small>En cours</small><h3>Ingénieur des Travaux Informatiques</h3><p>Institut Africain d’Informatique (IAI), Libreville. Actuellement en 3<sup>e</sup> année.</p></div>
+  <div><small>Diplôme obtenu</small><h3>DUT en programmation</h3><p>Validé grâce à une application de gestion des stages réalisée pour IT CORP.</p></div>
+ </div>
+</section>
+<section id="projets">
+ <p class="tag">Réalisations</p><h2>Mes projets</h2>
+ <div class="grid">
+  <article class="card"><span class="n">01</span><h3>Projets Docker, OpenTofu et Terraform</h3><p>Plusieurs projets de conteneurisation et d’infrastructure as code avec Docker, OpenTofu et Terraform.</p><div class="chips"><span>Docker</span><span>OpenTofu</span><span>Terraform</span></div></article>
+  <article class="card"><span class="n">02</span><h3>Gestion commerciale</h3><p>Application full-stack de gestion commerciale.</p><div class="chips"><span>Full-stack</span></div></article>
+  <article class="card"><span class="n">03</span><h3>Gestion des stages (IT CORP)</h3><p>Application de suivi des stages et des stagiaires, réalisée pour IT CORP. Ce projet m’a permis de valider mon DUT.</p><div class="chips"><span>Laravel</span><span>DUT</span></div></article>
+  <article class="card"><span class="n">04</span><h3>Projets Excel</h3><p>Tableau de bord, gestion de stock, bulletin de notes et plus encore, réalisés sous Excel. <a href="#excel" style="color:var(--cy)">Voir le détail</a></p><div class="chips"><span>Excel</span></div></article>
+  <article class="card"><span class="n">05</span><h3>ESSANE'S SHOP</h3><p>Boutique en ligne sous WordPress, en cours de mise en place.</p><div class="chips"><span>WordPress</span><span>E-commerce</span></div></article>
+ </div>
+</section>
+<section id="excel">
+ <p class="tag">Tableurs</p><h2>Projets Excel</h2>
+ <p class="lead">Mes exercices et réalisations sous Excel. Toutes les données présentées sont fictives.</p>
+ <div class="grid">
+  <article class="card"><span class="n">01</span><h3>Tableau de bord des ventes</h3><p>Ventes de janvier à juin 2026 : chiffre d’affaires total, meilleure région, meilleur vendeur, deux graphiques et un segment « Vendeur » pour filtrer.</p><div class="chips"><span>Segments</span><span>Graphiques</span><span>SOMME.SI.ENS</span></div></article>
+  <article class="card"><span class="n">02</span><h3>Tableau croisé dynamique</h3><p>Total des ventes par région et par mois, en FCFA, à partir de la liste des ventes.</p><div class="chips"><span>TCD</span><span>Analyse de données</span></div></article>
+  <article class="card"><span class="n">03</span><h3>Bulletin de notes</h3><p>Calcul de la moyenne, de la décision (admis ou ajourné) et de la mention de chaque élève, avec un graphique.</p><div class="chips"><span>Formules</span><span>SI</span><span>Graphique</span></div></article>
+  <article class="card"><span class="n">04</span><h3>Catalogue et commandes</h3><p>On saisit seulement le code et la quantité : le nom, le prix unitaire et le total se calculent automatiquement.</p><div class="chips"><span>RECHERCHEX</span><span>Tableaux structurés</span></div></article>
+  <article class="card"><span class="n">05</span><h3>Gestion de stock</h3><p>Journal des entrées et sorties, stock actuel de chaque produit, alerte « À réapprovisionner » sous le seuil et graphique des quantités vendues.</p><div class="chips"><span>Stock</span><span>Graphique</span><span>Alertes</span></div></article>
+  <article class="card"><span class="n">06</span><h3>Valeur cible</h3><p>Trouver le prix de vente qui donne un bénéfice de 1 000 000 FCFA, avec un calcul de contrôle.</p><div class="chips"><span>Valeur cible</span><span>Hypothèses</span></div></article>
+  <article class="card"><span class="n">07</span><h3>Nettoyage de données</h3><p>Un fichier CSV brut nettoyé avec les fonctions NOMPROPRE et SUPPRESPACE, puis suppression des doublons.</p><div class="chips"><span>Nettoyage</span><span>Doublons</span></div></article>
+ </div>
+</section>
+<section id="competences">
+ <p class="tag">Boîte à outils</p><h2>Compétences</h2>
+ <div class="sg">
+  <div class="panel"><h3>Développement</h3><div class="chips"><span>Applications web full-stack</span><span>Laravel</span><span>WordPress</span><span>Programmation</span></div></div>
+  <div class="panel"><h3>DevOps et cloud</h3><div class="chips"><span>Docker</span><span>Terraform</span><span>OpenTofu</span><span>Infrastructure as code</span><span>Nginx</span></div></div>
+  <div class="panel"><h3>Tableurs et données</h3><div class="chips"><span>Excel avancé</span><span>Tableaux croisés dynamiques</span><span>RECHERCHEX</span><span>SOMME.SI.ENS</span><span>Tableaux de bord</span><span>Nettoyage de données</span></div></div>
+ </div>
+</section>
+<section id="contact">
+ <p class="tag">Contact</p><h2>Ton projet, le prochain sur le mur.</h2>
+ <p class="lead">Je suis ouvert aux stages et aux collaborations. Parlons de ce que nous pouvons construire ensemble.</p>
+ <div class="panel">
+  <p>E-mail : <a href="mailto:henriguifo1@gmail.com" style="color:var(--cy)">henriguifo1@gmail.com</a></p>
+  <p>Téléphone : <a href="tel:+24177534022" style="color:var(--cy)">+241 77 53 40 22</a></p>
+  <a class="btn" href="mailto:henriguifo1@gmail.com">Écrire un e-mail</a><a class="btn g" href="tel:+24177534022">Appeler</a>
+ </div>
+</section>
+</main>
+<footer>© 2026 GUIFO KOUAM Henri David · IAI Libreville</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+var L=150,R=6,TITLES=["Cartes","Diplômes","Stages","Portefeuille","Commerce","Boutique","IAI","Portfolio"];
+var ren=new THREE.WebGLRenderer({antialias:true});
+ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.setSize(innerWidth,innerHeight);document.body.prepend(ren.domElement);
+var sc=new THREE.Scene();sc.background=new THREE.Color(0x030a1f);sc.fog=new THREE.Fog(0x030a1f,8,60);
+var cam=new THREE.PerspectiveCamera(70,innerWidth/innerHeight,.1,200);
+function tex(t,i){
+ var c=document.createElement("canvas");c.width=400;c.height=250;var g=c.getContext("2d");
+ var h=208+i*4,light=i%3!==0;
+ var gr=g.createLinearGradient(0,0,400,250);
+ gr.addColorStop(0,light?"hsl("+h+",70%,82%)":"hsl("+h+",75%,22%)");gr.addColorStop(1,light?"hsl("+(h+15)+",80%,58%)":"hsl("+(h+15)+",80%,38%)");
+ g.fillStyle=gr;g.fillRect(0,0,400,250);
+ g.fillStyle=light?"#06143a":"#eaf2ff";g.globalAlpha=.8;g.fillRect(20,16,50,7);
+ for(var k=0;k<3;k++)g.fillRect(270+k*40,16,28,7);
+ g.globalAlpha=1;g.font="600 38px Georgia,serif";g.textBaseline="top";g.fillText(t,20,80);
+ g.globalAlpha=.3;g.fillRect(20,190,160,9);g.fillRect(20,208,110,9);g.beginPath();g.arc(330,190,36,0,7);g.fill();
+ return new THREE.CanvasTexture(c)}
+var T=TITLES.map(tex),rings=[],geo=new THREE.PlaneGeometry(2.3,1.45),per=12;
+for(var r=0;r<L/1.9;r++){
+ var G=new THREE.Group();G.position.z=-r*1.9;
+ for(var k=0;k<per;k++){
+  var a=k/per*Math.PI*2,m=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({map:T[(r*3+k)%T.length],side:THREE.DoubleSide}));
+  m.position.set(Math.cos(a)*R,Math.sin(a)*R,0);m.rotation.order="ZXY";m.rotation.x=Math.PI/2;m.rotation.z=a-Math.PI/2;
+  G.add(m)}
+ G.userData.sp=(r%2?1:-1)*(.03+(r%5)*.01);rings.push(G);sc.add(G)}
+var endZ=-L-6;
+var disc=new THREE.Mesh(new THREE.CircleGeometry(R+2,64),new THREE.MeshBasicMaterial({color:0x1f4dff}));disc.position.z=endZ;sc.add(disc);
+var glow=new THREE.Mesh(new THREE.CircleGeometry(R*1.6,64),new THREE.MeshBasicMaterial({color:0x5ad1ff,transparent:true,opacity:.22}));glow.position.z=endZ+.1;sc.add(glow);
+var p=0,t0=performance.now();
+function frame(){
+ var max=document.documentElement.scrollHeight-innerHeight,tp=Math.min(Math.max(scrollY/Math.max(max,1),0),1);
+ p+=(tp-p)*.06;
+ var t=(performance.now()-t0)/1000,z=-p*(L-4);
+ cam.position.set(Math.sin(t*.3)*.15,Math.cos(t*.25)*.12,z);
+ cam.rotation.set(0,0,0);cam.lookAt(0,0,z-10);cam.rotateZ(Math.sin(t*.2)*.04+p*Math.PI*1.5+t*.03);
+ rings.forEach(function(g){g.rotation.z+=g.userData.sp*.01});
+ document.getElementById("bar").style.width=(p*100)+"%";
+ ren.render(sc,cam);requestAnimationFrame(frame)}
+addEventListener("resize",function(){ren.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()});
+frame();
+</script>
+</body>
+</html>
